@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRAVA ZERO Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>TRAVA ZERO</h1>
+    <p>Dúvidas invisíveis, apoio visível para o professor.</p>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <h2>O que é?</h2>
+      <p>
+        O TRAVA ZERO Digital é uma plataforma escolar onde o aluno informa discretamente
+        como está entendendo a aula, e apenas o professor consegue visualizar as respostas.
+      </p>
+    </section>
+
+    <section class="grid">
+
+      <div class="card">
+        <h2>Área do Aluno</h2>
+
+        <label>Nome do aluno</label>
+        <input type="text" id="nomeAluno" placeholder="Ex: Felipe">
+
+        <label>Turma</label>
+        <input type="text" id="turmaAluno" placeholder="Ex: 1º ano A">
+
+        <p class="subtitulo">Como você está na aula?</p>
+
+        <div class="botoes">
+          <button class="verde" onclick="enviarResposta('Entendi', 'verde')">
+            Entendi
+          </button>
+
+          <button class="amarelo" onclick="enviarResposta('Tenho dúvida', 'amarelo')">
+            Tenho dúvida
+          </button>
+
+          <button class="vermelho" onclick="enviarResposta('Estou travado', 'vermelho')">
+            Estou travado
+          </button>
+
+          <button class="azul" onclick="enviarResposta('Posso ajudar', 'azul')">
+            Posso ajudar
+          </button>
+        </div>
+
+        <p id="mensagemAluno"></p>
+      </div>
+
+      <div class="card" id="areaLogin">
+        <h2>Login do Professor</h2>
+
+        <label>Email</label>
+        <input type="email" id="emailProfessor" placeholder="professor@travazero.com">
+
+        <label>Senha</label>
+        <input type="password" id="senhaProfessor" placeholder="Digite sua senha">
+
+        <button class="botao-login" onclick="loginProfessor()">
+          Entrar no painel
+        </button>
+
+        <p id="mensagemLogin"></p>
+      </div>
+
+    </section>
+
+    <section class="painel escondido" id="painelProfessor">
+      <div class="painel-topo">
+        <div>
+          <h2>Painel do Professor</h2>
+          <p>Respostas privadas dos alunos</p>
+        </div>
+
+        <button class="botao-sair" onclick="sairProfessor()">
+          Sair
+        </button>
+      </div>
+
+      <div class="resumo">
+        <div class="box verde-box">
+          <strong id="qtdVerde">0</strong>
+          <span>Entenderam</span>
+        </div>
+
+        <div class="box amarelo-box">
+          <strong id="qtdAmarelo">0</strong>
+          <span>Com dúvida</span>
+        </div>
+
+        <div class="box vermelho-box">
+          <strong id="qtdVermelho">0</strong>
+          <span>Travados</span>
+        </div>
+
+        <div class="box azul-box">
+          <strong id="qtdAzul">0</strong>
+          <span>Podem ajudar</span>
+        </div>
+      </div>
+
+      <div id="listaRespostas"></div>
+
+      <button class="botao-limpar" onclick="limparRespostas()">
+        Limpar respostas da aula
+      </button>
+    </section>
+
+    <section class="hero">
+      <h2>Impacto</h2>
+      <p>
+        O projeto reduz a vergonha de pedir ajuda, melhora a comunicação entre aluno e professor
+        e permite que o professor tome decisões mais rápidas durante a aula.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Projeto escolar de inovação — TRAVA ZERO Digital</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
